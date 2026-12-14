@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sorteo de Rifa</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="brand-mark"><img src="escudo_ueea.png" alt="Escudo de la Unidad Educativa Eloy Alfaro"></div>
+      <div>
+        <p class="eyebrow">HERRAMIENTA DE SORTEO</p>
+        <h1>Sorteo de rifa</h1>
+        <p class="subtitle">Un sorteo claro, ordenado y sin repetir números.</p>
+      </div>
+    </header>
+
+    <section class="panel setup" aria-labelledby="config-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">CONFIGURACIÓN</p>
+          <h2 id="config-title">Prepara tu sorteo</h2>
+        </div>
+        <span class="step">01</span>
+      </div>
+      <div class="fields">
+        <label>
+          <span>Cantidad total de números</span>
+          <input id="totalNumbers" type="number" min="2" max="100000" value="500">
+          <small>Se crearán números consecutivos desde el 1.</small>
+        </label>
+        <label>
+          <span>Cantidad de números anulados</span>
+          <input id="voidCount" type="number" min="0" max="99999" value="5">
+          <small>Se extraerán primero, uno por uno, como anulados.</small>
+        </label>
+      </div>
+      <div class="setup-actions">
+        <button id="startBtn" class="btn btn-primary">Crear sorteo</button>
+        <p id="setupMessage" class="message" role="status"></p>
+      </div>
+    </section>
+
+    <section id="drawSection" class="draw-layout hidden">
+      <div class="panel draw-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">EN VIVO</p>
+            <h2>Extracción de números</h2>
+          </div>
+          <span class="live"><i></i> LISTO</span>
+        </div>
+
+        <div class="counter-row">
+          <div><span class="counter-label">Anulados extraídos</span><strong id="voidProgress">0 / 5</strong></div>
+          <div><span class="counter-label">Números restantes</span><strong id="remainingCount">500</strong></div>
+        </div>
+        <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+
+        <div id="resultCard" class="result-card">
+          <span id="resultLabel" class="result-label">ESPERANDO EL SORTEO</span>
+          <strong id="resultNumber" class="result-number">---</strong>
+          <p id="resultHint">Presiona el botón para extraer el primer número.</p>
+        </div>
+
+        <button id="drawBtn" class="btn btn-draw" disabled>Extraer número</button>
+        <div class="draw-actions">
+          <button id="undoBtn" class="btn btn-quiet" disabled>Deshacer última extracción</button>
+          <button id="resetBtn" class="btn btn-outline">Reiniciar sorteo</button>
+        </div>
+        <p id="drawMessage" class="message" role="status"></p>
+      </div>
+
+      <aside class="panel history-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">REGISTRO</p>
+            <h2>Números que ya salieron</h2>
+          </div>
+          <span id="historyTotal" class="history-total">0</span>
+        </div>
+        <div class="legend">
+          <span><i class="dot void-dot"></i> Anulado</span>
+          <span><i class="dot winner-dot"></i> Ganador</span>
+        </div>
+        <ol id="historyList" class="history-list">
+          <li class="empty-history">Todavía no se ha extraído ningún número.</li>
+        </ol>
+      </aside>
+    </section>
+
+    <footer>Los números extraídos no se repiten. El registro se conserva en este navegador.</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
